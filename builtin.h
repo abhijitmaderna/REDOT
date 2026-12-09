@@ -8,4 +8,6 @@ struct node{
 
 void likho_fun(struct node *p);
 
+void pwd_fun();
+
 #endif

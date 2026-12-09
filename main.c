@@ -45,7 +45,7 @@ token = strtok(NULL , delimitors);
 if(head != NULL){
 if(strcmp(head->word , "likho") == 0){likho_fun(head->next);}
 if(strcmp(head->word , "khatam") == 0){break;}
-
+if(strcmp(head->word , "sada_adda") == 0){pwd_fun();}
 }
 
 //resetting
