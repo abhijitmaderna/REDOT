@@ -1,0 +1,68 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "builtin.h"
+
+int main(){
+struct node *head = NULL;
+struct node *tail = NULL;
+char *line = NULL;
+size_t cap = 0;
+
+while(1){
+printf("redot >>> "); //just formatting the prompt
+fflush(stdout);
+
+ssize_t len = getline(&line , &cap , stdin); //taking the command as input
+if(len == -1){printf("\n"); break; } //if getline got an error
+
+if(*(line +len -1) == '\n')
+*(line +len-1) = '\0'; //removing the \n character from the end
+
+//parsing the string or the whole command
+
+const char delimitors[] = {" \t\n"};
+
+// this is the process of tokenisation words
+
+char *token = strtok(line , delimitors);
+while(token != NULL){
+	struct node *newnode = malloc(sizeof(struct node));
+	newnode -> word = token;
+	newnode -> next = NULL;
+	if(head == NULL){
+		head = newnode;
+		tail = newnode;
+	}
+	else{
+		tail->next = newnode;
+		tail = newnode;
+	}
+token = strtok(NULL , delimitors);
+}
+//tokenisation done
+
+if(head != NULL){
+if(strcmp(head->word , "likho") == 0){likho_fun(head->next);}
+if(strcmp(head->word , "khatam") == 0){break;}
+
+}
+
+//resetting
+head = NULL;
+tail = NULL;
+
+}
+//exited while loop 
+
+free(line); //freeing the memory at the end
+struct node *temp = head;
+while(temp != NULL){
+	head = head->next;
+	free(temp);
+	temp = head;}
+return 0;
+}
+
+
+
