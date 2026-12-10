@@ -10,4 +10,6 @@ void likho_fun(struct node *p);
 
 void pwd_fun();
 
+void cd_fun(struct node *start);
+
 #endif
