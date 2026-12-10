@@ -3,6 +3,10 @@ This file contains the information about REDOT
 There are two types of commands in this mini shell
 
 # 1. Builtin commands : These are the commands for which I have written code
-     a) likho - this works exactly same as echo command in normal bash 
-     b) khatam - this is similar to exit of normal bash
-     c) sada_adda - similar to pwd of bash
+     a) likho         - echo
+     b) khatam        - exit
+                        with a thankyou line at end
+     c) sada_adda     - pwd
+     d) folder badlo  - cd
+                        parent - ".."
+                        home - "." or home directory "~"
