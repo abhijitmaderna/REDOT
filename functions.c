@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include <sys/wait.h> //header file for waitpid
 
 void pwd_fun(){
 	char *address = getcwd(NULL , 0);
@@ -44,3 +44,38 @@ void cd_fun(struct node *start){
         }
 free(path); //freed the memory allocated
 }
+
+void ls_fun(struct node *head){
+char *argv[4] = {NULL};
+argv[0] = "ls";
+if(head->next == NULL){;}
+else{
+        if(strcmp(head->next->word , "-vistaar") == 0){
+		argv[1] = "-l";}
+                
+	else if(strcmp(head->next->word , "-sab") == 0){
+		argv[1] = "-a";
+	        }
+	else if(strcmp(head->next->word , "-vistaar-sab") == 0){
+		argv[1] = "-la";
+			}
+	else{
+		argv[1] = head->next->word;
+	}
+
+	if(head->next->next != NULL){
+		argv[2] = head->next->next->word;}
+}
+
+
+
+pid_t pid = fork();
+
+if(pid==0){
+	execvp(argv[0] , argv);
+}
+else if(pid > 0){
+	waitpid(pid , NULL , 0);
+}
+}
+

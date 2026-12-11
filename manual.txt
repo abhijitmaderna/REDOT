@@ -1,12 +1,25 @@
-This file contains the information about REDOT
+Thankyou guys for trying out this fun mini shell.
+This is my first ever programming project.
 
-There are two types of commands in this mini shell
+I have listed down all the commands on left hand side with their actual bash commands on right hand side
 
-# 1. Builtin commands : These are the commands for which I have written code
-     a) likho         - echo
-     b) khatam        - exit
-                        with a thankyou line at end
-     c) sada_adda     - pwd
-     d) folder badlo  - cd
-                        parent - ".."
-                        home - "." or home directory "~"
+       || REDOT ||               || BASH ||
+     
+     a) likho ------------   echo
+     
+     b) khatam -----------   exit
+                             with a thankyou line at end
+     
+     c) sada_adda --------   pwd
+     
+     d) folder badlo -----   cd
+                             options:
+                             parent --------      ".."
+                             home ----------      "." or home directory "~"
+     
+     e) dikhao -----------   -ls
+                             options:
+                             -sab ----------       -a
+			     -vistaar ------       -l
+			     -vistaar-sab --       -la
+			 

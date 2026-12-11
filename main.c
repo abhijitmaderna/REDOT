@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "builtin.h"
+#include <unistd.h> //for functions like fork() and execvp() 
 
 int main(){
 struct node *head = NULL;
@@ -48,6 +49,7 @@ if(strcmp(head->word , "likho") == 0){likho_fun(head->next);} //echo
 if(strcmp(head->word , "khatam") == 0){printf("REDOT उपयोग करने के लिए धन्यवाद") ;break;} //exit
 if(strcmp(head->word , "sada_adda") == 0){pwd_fun();}         //pwd
 if((strcmp(head->word , "folder") == 0) &&(strcmp(head->next->word , "badlo") == 0)){cd_fun(head->next->next);} //cd
+if(strcmp(head->word , "dikhao") == 0){ls_fun(head);} //ls all functions
 }
 
 //resetting
