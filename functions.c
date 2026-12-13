@@ -1,10 +1,46 @@
 //this file consists of the functions
 #include <unistd.h> //header for getcwd function for fun_pwd
-#include "builtin.h"
+#include "headot.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h> //header file for waitpid
+#include <time.h>
+#include <locale.h>
+#include <sys/stat.h> //for checking wether a path is file or directory
+
+void delay(long milliseconds)
+{
+    struct timespec ts;
+
+    ts.tv_sec = milliseconds / 1000;
+    ts.tv_nsec = (milliseconds % 1000) * 1000000L;
+
+    nanosleep(&ts, NULL);
+}
+
+void print_slowly(const char *str, long speed)
+{
+    while (*str)
+    {
+        // Print complete UTF-8 characters
+        int bytes = 1;
+
+        unsigned char c = (unsigned char)*str;
+
+        if (c >= 0xF0) bytes = 4;
+        else if (c >= 0xE0) bytes = 3;
+        else if (c >= 0xC0) bytes = 2;
+
+        for (int i = 0; i < bytes; i++)
+            putchar((unsigned char)str[i]);
+
+        fflush(stdout);
+        str += bytes;
+
+        delay(speed);
+    }
+}
 
 void pwd_fun(){
 	char *address = getcwd(NULL , 0);
@@ -61,6 +97,10 @@ else{
 			}
 	else{
 		argv[1] = head->next->word;
+		struct stat info;
+		stat(argv[1] , &info);
+		if(S_ISREG(info.st_mode)){
+			argv[0] = "cat";} //for showing the contents of file
 	}
 
 	if(head->next->next != NULL){
@@ -78,4 +118,47 @@ else if(pid > 0){
 	waitpid(pid , NULL , 0);
 }
 }
+
+
+void animate(){
+
+	printf("\033[?25l");  // Hide cursor
+    setlocale(LC_ALL, "");
+
+    const char *text[] = {
+        "██████╗  ███████╗ ██████╗  ██████╗  ████████╗",
+        "██╔══██╗ ██╔════╝ ██╔══██╗ ██╔═══██╗ ╚══██╔══╝",
+        "██████╔╝ █████╗   ██║  ██║ ██║   ██║    ██║",
+        "██╔══██╗ ██╔══╝   ██║  ██║ ██║   ██║    ██║",
+        "██║  ██║ ███████╗ ██████╔╝ ╚██████╔╝    ██║",
+        "╚═╝  ╚═╝ ╚══════╝ ╚═════╝   ╚═════╝     ╚═╝"
+    };
+
+    int rows = sizeof(text) / sizeof(text[0]);
+
+    printf("\n\033[1;93m");
+
+    // Print REDOT character by character
+    for (int i = 0; i < rows; i++)
+    {
+        print_slowly("                                      ", 1);
+        print_slowly(text[i], 2);
+        printf("\n");
+
+        delay(50);
+    }
+
+    delay(50);
+
+    printf("\n\033[1;96m");
+
+    // Print Hindi welcome message
+    print_slowly("                                                  में आपका स्वागत है\n", 20);
+
+    printf("\n\033[0m");
+    printf("\033[?25h");  // Show cursor
+
+
+}
+
 

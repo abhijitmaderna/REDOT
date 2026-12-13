@@ -14,4 +14,6 @@ void cd_fun(struct node *start);
 
 void ls_fun(struct node *head);
 
+void animate();
+
 #endif

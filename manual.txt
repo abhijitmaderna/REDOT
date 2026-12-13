@@ -22,4 +22,7 @@ I have listed down all the commands on left hand side with their actual bash com
                              -sab ----------       -a
 			     -vistaar ------       -l
 			     -vistaar-sab --       -la
+			     
+			     ~~~~~~~~ If there is a file name or file path ahead of dikhao:
+			              then "dikhao" command would work like "cat".
 			 
