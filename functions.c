@@ -161,4 +161,29 @@ void animate(){
 
 }
 
+void rm_fun(struct node *start){
+
+char *argv[4];
+argv[3] = NULL;
+argv[0] = "rm";
+argv[1] = start->word;
+argv[2] = NULL;
+
+		struct stat info;
+		stat(start->word , &info);
+		if(S_ISDIR(info.st_mode)){
+			argv[1] = "-r";
+		        argv[2] = start->word;} //for deleting a folder
+
+
+pid_t pid = fork();
+
+if(pid==0){
+	execvp(argv[0] , argv);
+}
+else if(pid > 0){
+	waitpid(pid , NULL , 0);
+}
+}
+
 

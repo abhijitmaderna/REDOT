@@ -51,7 +51,8 @@ if(strcmp(head->word , "likho") == 0){likho_fun(head->next);} //echo
 if(strcmp(head->word , "khatam") == 0){printf("REDOT उपयोग करने के लिए धन्यवाद") ;break;} //exit
 if(strcmp(head->word , "sada_adda") == 0){pwd_fun();}         //pwd
 if((strcmp(head->word , "folder") == 0) &&(strcmp(head->next->word , "badlo") == 0)){cd_fun(head->next->next);} //cd
-if(strcmp(head->word , "dikhao") == 0){ls_fun(head);} //ls all functions //this is also used for cat
+if(strcmp(head->word , "dikhao") == 0){ls_fun(head);} //ls all files and directories //this is also used for cat
+if(strcmp(head->word , "delete") == 0){rm_fun(head->next);} //deleting some file or directory
 }
 
 //resetting
